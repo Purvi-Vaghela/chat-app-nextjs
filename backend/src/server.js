@@ -37,6 +37,16 @@ app.use((req, res, next) => {
   next();
 });
 
+// Root route
+app.get('/', (req, res) => {
+  res.json({
+    status: 'ok',
+    message: 'ChatApp Backend API is running',
+    version: '1.0.0',
+    endpoints: ['/health', '/api/users', '/api/conversations', '/api/groups', '/api/messages', '/api/upload']
+  });
+});
+
 // Health check endpoint
 app.get('/health', (req, res) => {
   res.json({ 
@@ -56,6 +66,6 @@ app.use('/api/messages', messagesRouter);
 // Start server
 const PORT = process.env.PORT || 4000;
 httpServer.listen(PORT, () => {
-  console.log(`🚀 Socket.io server running on port ${PORT}`);
-  console.log(`📡 Frontend CORS allowed from: ${process.env.FRONTEND_URL}`);
+  console.log(`[SERVER] Socket.io server running on port ${PORT}`);
+  console.log(`[SERVER] Frontend CORS allowed from: ${process.env.FRONTEND_URL}`);
 });
